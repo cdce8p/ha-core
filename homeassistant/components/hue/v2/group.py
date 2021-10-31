@@ -207,9 +207,8 @@ class GroupedHueLight(HueBaseEntity, LightEntity):
         )
         if transition is not None:
             self._restore_brightness = self._brightness_pct
-        flash = kwargs.get(LightServiceArgument.FLASH)
 
-        if flash is not None:
+        if (flash := kwargs.get(LightServiceArgument.FLASH)) is not None:
             await self.async_set_flash(flash)
             # flash cannot be sent with other commands at the same time
             return
