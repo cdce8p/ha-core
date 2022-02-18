@@ -22,6 +22,7 @@ repos:
     rev: v1.33.1
     hooks:
       - id: zizmor
+        stages: [manual]
         args:
           - --pedantic
           - --no-online-audits
