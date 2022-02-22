@@ -304,9 +304,8 @@ class OptionsFlowHandler(OptionsFlowWithReload):
         id_type_suffix = [f"-{sensor_id}" for sensor_id in SENSOR_SUFFIXES] + [""]
 
         old_slots = self.config_entry.options.get(CONF_MESSAGE_SLOTS, 5)
-        new_slots = user_input[CONF_MESSAGE_SLOTS]
 
-        if new_slots < old_slots:
+        if (new_slots := user_input[CONF_MESSAGE_SLOTS]) < old_slots:
             removed_entities_slots = [
                 f"{region}-{slot_id}{suffix}"
                 for region in self.config_entry.data[CONF_REGIONS]

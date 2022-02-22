@@ -912,8 +912,7 @@ class AbstractTemplateLight(AbstractTemplateEntity, LightEntity, RestoreEntity):
         A temperature already outside the previous range is kept, an optimistic
         temperature is not limited to the range.
         """
-        temperature = self._attr_color_temp_kelvin
-        if temperature is None:
+        if (temperature := self._attr_color_temp_kelvin) is None:
             return
         previous_min, previous_max = previous_range
         min_kelvin, max_kelvin = self._color_temp_range

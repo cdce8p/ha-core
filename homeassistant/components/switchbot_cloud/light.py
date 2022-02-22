@@ -167,8 +167,7 @@ class SwitchBotCloudLight(SwitchBotCloudEntity, LightEntity):
         preset = None
         if effect is not None and effect != EFFECT_OFF and effect_command is not None:
             effect_key = _light_effect_key(effect)
-            preset = _LIGHT_EFFECTS.get(effect_key)
-            if preset is None:
+            if (preset := _LIGHT_EFFECTS.get(effect_key)) is None:
                 raise ServiceValidationError(
                     translation_domain=DOMAIN,
                     translation_key="invalid_effect",

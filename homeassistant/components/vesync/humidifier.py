@@ -90,8 +90,7 @@ def _setup_entities(
 
 
 def _get_ha_mode(vs_mode: str) -> str | None:
-    ha_mode = VS_TO_HA_MODE_MAP.get(vs_mode)
-    if ha_mode is None:
+    if (ha_mode := VS_TO_HA_MODE_MAP.get(vs_mode)) is None:
         _LOGGER.warning("Unknown mode '%s'", vs_mode)
     return ha_mode
 
@@ -127,8 +126,7 @@ class VeSyncHumidifierHA(VeSyncBaseEntity[VeSyncHumidifier], HumidifierEntity):
 
         # Populate maps once.
         for vs_mode in self.device.mist_modes:
-            ha_mode = _get_ha_mode(vs_mode)
-            if ha_mode:
+            if ha_mode := _get_ha_mode(vs_mode):
                 self._available_modes.append(ha_mode)
                 self._ha_to_vs_mode_map[ha_mode] = vs_mode
 

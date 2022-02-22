@@ -163,8 +163,7 @@ class AirzoneWebServerEntity(AirzoneEntity):
 
         connections = set()
 
-        mac = self.get_airzone_value(AZD_MAC)
-        if mac is not None:
+        if (mac := self.get_airzone_value(AZD_MAC)) is not None:
             connections.add((dr.CONNECTION_NETWORK_MAC, mac))
 
         self._attr_device_info = DeviceInfo(

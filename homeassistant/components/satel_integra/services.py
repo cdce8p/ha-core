@@ -41,8 +41,7 @@ async def async_set_date_time(call: ServiceCall) -> None:
     config_entry: SatelConfigEntry = service.async_get_config_entry(
         call.hass, DOMAIN, call.data[CommonServiceArgument.CONFIG_ENTRY_ID]
     )
-    code = config_entry.options.get(CONF_CODE)
-    if not code:
+    if not (code := config_entry.options.get(CONF_CODE)):
         raise ServiceValidationError(
             translation_domain=DOMAIN,
             translation_key="missing_clock_access_code",
