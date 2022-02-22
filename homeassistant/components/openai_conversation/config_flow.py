@@ -430,8 +430,7 @@ class OpenAISubentryFlowHandler(ConfigSubentryFlow):
         elif CONF_CODE_INTERPRETER in options:
             options.pop(CONF_CODE_INTERPRETER)
 
-        reasoning_options = self._get_reasoning_options(model)
-        if reasoning_options:
+        if reasoning_options := self._get_reasoning_options(model):
             step_schema.update(
                 {
                     probatio.Optional(

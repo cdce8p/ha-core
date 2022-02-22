@@ -95,8 +95,7 @@ class EngieBeHouseholdCoordinators:
         """
         if self.canonical_eans is None:
             return ensure_ean_suffix(ean)
-        forms = self.canonical_eans.get(bare_ean(ean))
-        if forms is None:
+        if (forms := self.canonical_eans.get(bare_ean(ean))) is None:
             return ensure_ean_suffix(ean)
         if ean in forms:
             return ean
@@ -131,8 +130,7 @@ class EngieBeHouseholdCoordinators:
         """
         if self.canonical_eans is None:
             return True
-        forms = self.canonical_eans.get(bare_ean(ean))
-        if forms is None:
+        if (forms := self.canonical_eans.get(bare_ean(ean))) is None:
             return False
         if "_" in ean:
             return ean in forms
@@ -798,8 +796,7 @@ async def _async_remove_ean_device(
             )
         eans = _domain_identifiers(current_child)
         for ban in bans:
-            household = runtime_data.households.get(ban)
-            if household is None:
+            if (household := runtime_data.households.get(ban)) is None:
                 continue
             for ean in eans:
                 if household.has_service_point(ean):

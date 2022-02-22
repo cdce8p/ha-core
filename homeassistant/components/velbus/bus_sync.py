@@ -94,8 +94,7 @@ def _remove_stale_devices(
                     entity_registry_key(entity.domain, entity.unique_id)
                 )
             ent_reg.async_remove(entity.entity_id)
-        stale_device = dev_reg.async_get(device_id)
-        if stale_device is not None:
+        if (stale_device := dev_reg.async_get(device_id)) is not None:
             _LOGGER.debug(
                 "Removing stale Velbus device %s after bus scan", stale_device.name
             )

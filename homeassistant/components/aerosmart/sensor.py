@@ -721,8 +721,7 @@ class AerosmartHeatPumpStatusEnd(AerosmartEntity, SensorEntity):
         """Calculate the end from the last successful poll and its countdown."""
         sampled_at = self.coordinator.last_update_success_time
         heat_pump = self.coordinator.device.heat_pump
-        status = heat_pump.wp_status
-        if status != self._last_status:
+        if (status := heat_pump.wp_status) != self._last_status:
             self._last_status = status
             self._reset_status_end_filter()
         seconds = heat_pump.wp_status_restlaufzeit

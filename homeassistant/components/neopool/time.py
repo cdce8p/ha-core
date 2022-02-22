@@ -173,8 +173,7 @@ class NeoPoolTime(NeoPoolDebouncedWriteEntity[int], TimeEntity):
 
     def _decode_raw(self) -> dt_time | None:
         """Decode the coordinator-data seconds into HH:MM:SS."""
-        seconds = self.coordinator.data.get(self._key)
-        if seconds is None:
+        if (seconds := self.coordinator.data.get(self._key)) is None:
             return None
         seconds = int(seconds) % 86400
         return dt_time(

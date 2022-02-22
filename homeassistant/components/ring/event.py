@@ -99,8 +99,7 @@ class RingEvent(RingBaseEntity[RingListenCoordinator, RingDeviceT], EventEntity)
     @override
     def _handle_coordinator_update(self) -> None:
         if alert := self._get_coordinator_alert():
-            key = alert.get_key()
-            if key == self._event_key:
+            if (key := alert.get_key()) == self._event_key:
                 self._event_details.update(self._details(alert))
             elif not alert.is_update:
                 self._event_key = key

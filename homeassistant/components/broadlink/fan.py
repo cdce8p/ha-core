@@ -81,15 +81,13 @@ class BroadlinkLifaAirPurifierFan(BroadlinkEntity, FanEntity):
             self._attr_percentage = None
             return
 
-        fan_mode = data["fan_mode"]
-        fan_speed = data["fan_speed"]
-        if fan_speed is None:
+        if (fan_speed := data["fan_speed"]) is None:
             percentage = None
         else:
             percentage = ranged_value_to_percentage(self._SPEED_RANGE, fan_speed)
             if fan_speed > 0:
                 percentage = max(percentage, 1)
-        if fan_mode is None or fan_mode == lifaair.FanMode.OFF:
+        if (fan_mode := data["fan_mode"]) is None or fan_mode == lifaair.FanMode.OFF:
             self._attr_preset_mode = None
             self._attr_percentage = 0
             return

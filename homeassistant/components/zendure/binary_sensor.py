@@ -58,7 +58,6 @@ class ZendureBinarySensorEntity(ZendureEntity, BinarySensorEntity):
     @override
     def is_on(self) -> bool | None:
         """Return true if the device reports this flag as active."""
-        value = self.raw_value
-        if value is None:
+        if (value := self.raw_value) is None:
             return None
         return bool(value)

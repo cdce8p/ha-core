@@ -151,12 +151,10 @@ class ModelDeprecatedRepairFlow(RepairsFlow):
             self._subentry_iter = iter(entry.subentries)
 
         for subentry_id in self._subentry_iter:
-            subentry = entry.subentries.get(subentry_id)
-            if subentry is None:
+            if (subentry := entry.subentries.get(subentry_id)) is None:
                 continue
 
-            model = subentry.data.get(CONF_CHAT_MODEL)
-            if not model:
+            if not (model := subentry.data.get(CONF_CHAT_MODEL)):
                 continue
             model_info, found = coordinator.get_model_info(model)
             if not found or model_info.lifecycle not in ("deprecated", "retired"):

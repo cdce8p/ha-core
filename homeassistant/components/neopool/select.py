@@ -115,8 +115,7 @@ def _cell_boost_options(data: dict[str, Any]) -> list[str]:
 
 def _decode_cell_boost(data: dict[str, Any]) -> str | None:
     """Surface the current cell boost mode via the lib decoder."""
-    reg_val = data.get("MBF_CELL_BOOST")
-    if reg_val is None:
+    if (reg_val := data.get("MBF_CELL_BOOST")) is None:
         return None
     return decode_cell_boost(reg_val) or CELL_BOOST_MODE_LABELS[0]
 
@@ -762,21 +761,17 @@ class NeoPoolSelect(NeoPoolEntity, SelectEntity):
             return current_option_fn(data)
 
         if desc.select_type == "timer_period":
-            value = data.get(self._key)
-            if value is None:
+            if (value := data.get(self._key)) is None:
                 return None
-            int_value = int(value)
-            if int_value == 0:
+            if (int_value := int(value)) == 0:
                 return _NO_REPEAT
             return PERIOD_SECONDS_TO_KEY.get(int_value, str(int_value))
 
         if desc.select_type == "relay_mode":
             timer_name = self._key.rsplit("_", 1)[0]
-            value = data.get(f"{timer_name}_enable")
-            if value is None:
+            if (value := data.get(f"{timer_name}_enable")) is None:
                 return None
-            int_value = int(value)
-            if int_value == 0:
+            if (int_value := int(value)) == 0:
                 return "disabled"
             if int_value == 2:
                 return "auto_linked"
@@ -785,8 +780,7 @@ class NeoPoolSelect(NeoPoolEntity, SelectEntity):
             return desc.options_map.get(int_value)
 
         if desc.select_type == "filtvalve_mode":
-            value = data.get(self._key)
-            if value is None:
+            if (value := data.get(self._key)) is None:
                 return None
             int_value = int(value)
             if int_value == 0:
@@ -796,13 +790,11 @@ class NeoPoolSelect(NeoPoolEntity, SelectEntity):
             return desc.options_map.get(int_value)
 
         if desc.select_type == "mapped_register":
-            value = data.get(self._key)
-            if value is None:
+            if (value := data.get(self._key)) is None:
                 return None
             suffix = desc.fallback_suffix
             return desc.options_map.get(int(value), f"{value}{suffix}")
 
-        value = data.get(self._key)
-        if value is None:
+        if (value := data.get(self._key)) is None:
             return None
         return desc.options_map.get(value)

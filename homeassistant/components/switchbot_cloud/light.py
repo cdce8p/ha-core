@@ -183,8 +183,7 @@ class SwitchBotCloudLight(SwitchBotCloudEntity, LightEntity):
         preset = None
         if effect is not None and effect != EFFECT_OFF and effect_command is not None:
             effect_key = _light_effect_key(effect)
-            preset = _LIGHT_EFFECTS.get(effect_key)
-            if preset is None:
+            if (preset := _LIGHT_EFFECTS.get(effect_key)) is None:
                 raise ServiceValidationError(
                     translation_domain=DOMAIN,
                     translation_key="invalid_effect",
@@ -418,8 +417,7 @@ class SwitchBotCloudRGBICWWCeilingMainLight(SwitchBotCloudRGBICWWCeilingLight):
     @override
     def _set_attributes(self) -> None:
         """Read main light status from polling or webhook data."""
-        data = self.coordinator.data
-        if data is None:
+        if (data := self.coordinator.data) is None:
             return
 
         power = data.get("mainLightPower") or data.get("powerState")
@@ -476,8 +474,7 @@ class SwitchBotCloudRGBICWWCeilingColorLight(SwitchBotCloudRGBICWWCeilingLight):
     @override
     def _set_attributes(self) -> None:
         """Read color light status from polling or webhook data."""
-        data = self.coordinator.data
-        if data is None:
+        if (data := self.coordinator.data) is None:
             return
 
         power = data.get("colorLightPower") or data.get("colorLightPowerState")
@@ -503,8 +500,7 @@ class SwitchBotCloudRGBICWWCeilingColorLight(SwitchBotCloudRGBICWWCeilingLight):
         preset = None
         if effect is not None and effect != EFFECT_OFF:
             effect_key = _light_effect_key(effect)
-            preset = _LIGHT_EFFECTS.get(effect_key)
-            if preset is None:
+            if (preset := _LIGHT_EFFECTS.get(effect_key)) is None:
                 raise ServiceValidationError(
                     translation_domain=DOMAIN,
                     translation_key="invalid_effect",
@@ -512,8 +508,7 @@ class SwitchBotCloudRGBICWWCeilingColorLight(SwitchBotCloudRGBICWWCeilingLight):
                 )
             effect = effect_key
         elif effect == EFFECT_OFF and rgb_color is None:
-            rgb_color = self.rgb_color
-            if rgb_color is None:
+            if (rgb_color := self.rgb_color) is None:
                 raise ServiceValidationError(
                     translation_domain=DOMAIN,
                     translation_key="missing_static_color",

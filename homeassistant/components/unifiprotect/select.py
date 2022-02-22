@@ -466,9 +466,8 @@ class ProtectNVRArmProfileSelect(ProtectNVREntity, SelectEntity):
     def _refresh_arm_profile_state(self) -> None:
         """Update options and current option from the public bootstrap cache."""
         pb = self.data.api.public_bootstrap
-        arm_mode = pb.arm_mode
 
-        if arm_mode is None:
+        if (arm_mode := pb.arm_mode) is None:
             self._attr_available = False
             self._attr_options = []
             self._attr_current_option = None

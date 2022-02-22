@@ -184,8 +184,7 @@ class SensorManager:
 
         # Skip if the energy stat is not configured
         # (e.g., export-only or power-only grids)
-        stat_energy = config.get(adapter.stat_energy_key)
-        if not stat_energy:
+        if not (stat_energy := config.get(adapter.stat_energy_key)):
             return
 
         key = (adapter.id_prefix, adapter.flow_type, stat_energy)

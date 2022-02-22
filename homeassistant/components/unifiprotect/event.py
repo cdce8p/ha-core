@@ -333,13 +333,11 @@ class ProtectDeviceFingerprintEventEntity(
             if (
                 event.metadata
                 and event.metadata.fingerprint
-                and event.metadata.fingerprint.ulp_id
+                and (ulp_id := event.metadata.fingerprint.ulp_id)
             ):
                 event_identified = EVENT_TYPE_FINGERPRINT_IDENTIFIED
-                ulp_id = event.metadata.fingerprint.ulp_id
-                if ulp_id:
-                    event_data[KEYRINGS_ULP_ID] = ulp_id
-                    _add_ulp_user_infos(self.data.api.bootstrap, event_data, ulp_id)
+                event_data[KEYRINGS_ULP_ID] = ulp_id
+                _add_ulp_user_infos(self.data.api.bootstrap, event_data, ulp_id)
 
             self._trigger_event(event_identified, event_data)
             self.async_write_ha_state()

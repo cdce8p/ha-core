@@ -209,8 +209,7 @@ class ControllerEntity(ClimateEntity):
     @override
     async def async_set_temperature(self, **kwargs: Any) -> None:
         """Set new target temperature."""
-        temp = kwargs.get(ClimateServiceArgument.TEMPERATURE)
-        if temp is not None:
+        if (temp := kwargs.get(ClimateServiceArgument.TEMPERATURE)) is not None:
             await self.wrap_and_catch(self._controller.set_desired_temp(temp))
 
     @override
