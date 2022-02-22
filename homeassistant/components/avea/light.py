@@ -106,8 +106,7 @@ class AveaLight(LightEntity):
             self._light.set_brightness(_ha_brightness_to_avea(self._last_brightness))
         else:
             if LightServiceArgument.BRIGHTNESS in kwargs:
-                brightness = kwargs[LightServiceArgument.BRIGHTNESS]
-                if brightness:
+                if brightness := kwargs[LightServiceArgument.BRIGHTNESS]:
                     self._last_brightness = brightness
                 self._light.set_brightness(_ha_brightness_to_avea(brightness))
             if LightServiceArgument.HS_COLOR in kwargs:

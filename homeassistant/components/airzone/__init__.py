@@ -165,8 +165,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: AirzoneConfigEntry) -> N
         if ws_data is not None:
             connections = set()
 
-            mac = ws_data.get(AZD_MAC, "")
-            if mac is not None:
+            if (mac := ws_data.get(AZD_MAC, "")) is not None:
                 connections.add((dr.CONNECTION_NETWORK_MAC, mac))
 
             ws_device = device_registry.async_get_or_create(

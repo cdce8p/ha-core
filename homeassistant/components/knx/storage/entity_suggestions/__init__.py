@@ -85,8 +85,7 @@ def _matches(suggestion: EntitySuggestion, suggestion_filter: SuggestionFilter) 
 
 async def async_get_project_locations(knx: KNXModule) -> dict[str, Space]:
     """The building structure of the project; empty without a project."""
-    project = await knx.project.get_knxproject()
-    if project is None:
+    if (project := await knx.project.get_knxproject()) is None:
         return {}
     return project.get("locations") or {}
 

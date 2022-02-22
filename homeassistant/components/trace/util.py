@@ -27,8 +27,7 @@ async def async_get_trace(hass: HomeAssistant, key: str, run_id: str) -> dict[st
     await async_restore_traces(hass)
 
     trace_bucket = hass.data[DATA_TRACE][key]
-    trace = trace_bucket.get(run_id)
-    if trace is None:
+    if (trace := trace_bucket.get(run_id)) is None:
         raise KeyError(run_id)
     return trace.as_extended_dict()
 
@@ -76,8 +75,7 @@ async def async_list_traces(
     if not wanted_key:
         traces: list[dict[str, Any]] = []
         for key in hass.data[DATA_TRACE]:
-            domain = key.split(".", 1)[0]
-            if domain == wanted_domain:
+            if key.split(".", 1)[0] == wanted_domain:
                 traces.extend(_get_debug_traces(hass, key))
     else:
         traces = _get_debug_traces(hass, wanted_key)
@@ -120,8 +118,7 @@ def async_move_trace_to_final_bucket(hass: HomeAssistant, trace: ActionTrace) ->
     if trace.not_triggered or not trace.key:
         return
 
-    trace_buckets = hass.data[DATA_TRACE].get(trace.key)
-    if trace_buckets is None:
+    if (trace_buckets := hass.data[DATA_TRACE].get(trace.key)) is None:
         return
 
     running = trace_buckets.buckets["running"]

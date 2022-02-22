@@ -93,7 +93,6 @@ async def async_remove_config_entry_device(
     if config_entry.state is not ConfigEntryState.LOADED:
         # Nothing polls the table, so a tracker cannot reappear on its own
         return True
-    coordinator = config_entry.runtime_data.coordinator
-    if coordinator is None:
+    if (coordinator := config_entry.runtime_data.coordinator) is None:
         return True
     return not macs.intersection(coordinator.data or {})
