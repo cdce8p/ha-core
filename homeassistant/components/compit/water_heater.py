@@ -270,9 +270,7 @@ class CompitWaterHeater(
     @override
     async def async_set_temperature(self, **kwargs: Any) -> None:
         """Set new target temperature."""
-        temperature = kwargs.get(WaterHeaterServiceArgument.TEMPERATURE)
-
-        if temperature is None:
+        if (temperature := kwargs.get(WaterHeaterServiceArgument.TEMPERATURE)) is None:
             return
 
         self._attr_native_target_temperature = temperature
