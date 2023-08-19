@@ -25,9 +25,9 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Remove conflicting Microsoft apt source
+    - name: Update apt sources
       shell: bash
-      run: sudo rm -f /etc/apt/sources.list.d/microsoft-prod.list
+      run: sudo apt-get update
     - name: Remove conflicting preinstalled MySQL development package
       if: contains(inputs.packages, 'libmariadb-dev-compat')
       shell: bash
