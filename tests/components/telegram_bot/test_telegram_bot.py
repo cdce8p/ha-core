@@ -2386,6 +2386,7 @@ async def test_url_verify_ssl_left_out_caller_cert_error(
                     blocking=True,
                 )
 
+    # pylint: disable-next=used-before-assignment
     assert err.value.translation_key == "failed_to_load_url_status"
     assert [call.args[1] for call in mock_client.call_args_list] == [True]
     assert not issue_registry.issues
