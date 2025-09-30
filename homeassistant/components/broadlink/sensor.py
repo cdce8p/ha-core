@@ -127,7 +127,7 @@ async def async_setup_entry(
             for description in SENSOR_TYPES
             if description.key in sensor_data
             and description.key not in added_keys
-            and (sensor_data[description.key] != 0 or not optional_sensors)
+            and not (sensor_data[description.key] == 0 and optional_sensors)
         ]
         if sensors:
             added_keys.update(sensor.entity_description.key for sensor in sensors)
