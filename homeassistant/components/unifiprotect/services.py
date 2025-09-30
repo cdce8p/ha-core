@@ -308,10 +308,10 @@ async def set_chime_paired_doorbells(call: ServiceCall) -> None:
     for camera_id in doorbell_refs.referenced | doorbell_refs.indirectly_referenced:
         doorbell_sensor = entity_registry.async_get(camera_id)
         assert doorbell_sensor is not None
-        if (
-            doorbell_sensor.platform != DOMAIN
-            or doorbell_sensor.domain != Platform.EVENT
-            or doorbell_sensor.original_device_class != EventDeviceClass.DOORBELL
+        if not (  # TODO match expr
+            doorbell_sensor.platform == DOMAIN
+            and doorbell_sensor.domain == Platform.EVENT
+            and doorbell_sensor.original_device_class == EventDeviceClass.DOORBELL
         ):
             continue
         doorbell_mac = _async_unique_id_to_mac(doorbell_sensor.unique_id)

@@ -91,9 +91,9 @@ def async_get_chat_log(
         if (
             user_input is not None
             and user_input.audio is None
-            and (
-                (content := chat_log.content[-1]).role != "user"
-                or content.content != user_input.text
+            and not (
+                (content := chat_log.content[-1]).role == "user"
+                and content.content == user_input.text
             )
         ):
             chat_log.async_add_user_content(UserContent(content=user_input.text))

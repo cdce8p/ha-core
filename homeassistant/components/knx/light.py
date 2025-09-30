@@ -78,9 +78,9 @@ def _create_yaml_light(xknx: XKNX, config: ConfigType) -> XknxLight:
 
     def individual_color_addresses(color: str, feature: str) -> Any | None:
         """Load individual color address list from configuration structure."""
-        if (
-            LightSchema.CONF_INDIVIDUAL_COLORS not in config
-            or color not in config[LightSchema.CONF_INDIVIDUAL_COLORS]
+        if not (  # TODO ?.
+            LightSchema.CONF_INDIVIDUAL_COLORS in config
+            and color in config[LightSchema.CONF_INDIVIDUAL_COLORS]
         ):
             return None
         return config[LightSchema.CONF_INDIVIDUAL_COLORS][color].get(feature)
