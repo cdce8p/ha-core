@@ -105,7 +105,7 @@ class TokenManager(AbstractTokenManager, AbstractSessionManager):
         cache = await store.async_load()
         self._cache_loaded = True
 
-        if not cache or cache["username"] != self.client_id:
+        if not (cache and cache["username"] == self.client_id):
             return
 
         if SZ_SESSION_ID in cache:

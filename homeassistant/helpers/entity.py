@@ -1270,12 +1270,12 @@ class Entity(
             # attributes, device class and supported features.
             supported_features = supported_features or 0
             original_unit_of_measurement = self.internal_original_unit_of_measurement
-            if (
-                capabilities != entry.capabilities
-                or original_device_class != entry.original_device_class
-                or supported_features != entry.supported_features
-                or original_unit_of_measurement != entry.original_unit_of_measurement
-                or original_name != entry.original_name
+            if not (  # TODO match expr
+                capabilities == entry.capabilities
+                and original_device_class == entry.original_device_class
+                and supported_features == entry.supported_features
+                and original_unit_of_measurement == entry.original_unit_of_measurement
+                and original_name == entry.original_name
             ):
                 if not self.__capabilities_updated_at_reported:
                     # _Entity__capabilities_updated_at is because of name mangling
@@ -1890,9 +1890,9 @@ class Entity(
             self._async_device_registry_updated,
             job_type=HassJobType.Callback,
         )
-        if (
-            not self._on_remove
-            or self._async_unsubscribe_device_updates not in self._on_remove
+        if not (
+            self._on_remove
+            and self._async_unsubscribe_device_updates in self._on_remove
         ):
             self.async_on_remove(self._async_unsubscribe_device_updates)
 
