@@ -106,7 +106,6 @@ async def test_cost_sensor_no_states(
         "minor_version": data.STORAGE_MINOR_VERSION,
     }
     await setup_integration(hass)
-    # pylint: disable-next=fixme
     # TODO: No states, should the cost entity refuse to setup?
 
 
