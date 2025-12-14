@@ -461,21 +461,23 @@ def _create_handle_webhook(
 
         data = await request.json()
         # Structure validation
-        if not (  # TODO good example  # TODO match!
-            isinstance(data, dict)
-            and "eventType" in data
-            and data["eventType"] == "changeReport"
-            and "eventVersion" in data
-            and data["eventVersion"] == "1"
-            and "context" in data
-            and isinstance(data["context"], dict)
-            and "deviceType" in data["context"]
-            and "deviceMac" in data["context"]
-        ):
-            _LOGGER.debug("Received invalid data from switchbot webhook %s", repr(data))
-            return
+        match data:
+            case {
+                "eventType": "changeReport",
+                "eventVersion": "1",
+                "context": {
+                    "deviceType": device_type,
+                    "deviceMac": device_mac,
+                } as context,
+            }:
+                pass
+            case _:
+                _LOGGER.debug(
+                    "Received invalid data from switchbot webhook %s", repr(data)
+                )
+                return
+
         _LOGGER.debug("Received data from switchbot webhook: %s", repr(data))
-        device_mac = data["context"]["deviceMac"]
 
         registered_device_macs = [
             coordinator.data.get("deviceMac") or coordinator.data.get("deviceId")
@@ -490,8 +492,7 @@ def _create_handle_webhook(
             return
         coordinator = coordinators_by_id[device_mac]
         coordinator.webhook_subscription_listener(True)
-        context = data["context"]
-        if context["deviceType"] == ROBOT_VACUUM_K11_PRO:
+        if device_type == ROBOT_VACUUM_K11_PRO:
             # Keep the last battery reading when an event only reports activity.
             context = (coordinator.data or {}) | context
         coordinator.async_set_updated_data(context)
