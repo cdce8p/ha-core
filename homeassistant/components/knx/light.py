@@ -549,13 +549,13 @@ class _KnxLight(LightEntity, _KnxActorEntity):
                 # default to white if color not known for RGB(W)
                 if self._attr_color_mode == ColorMode.RGBW:
                     _rgbw = self.rgbw_color
-                    if not _rgbw or not any(_rgbw):
+                    if not (_rgbw and any(_rgbw)):
                         _rgbw = (0, 0, 0, 255)
                     await set_color(_rgbw[:3], _rgbw[3], brightness)
                     return
                 if self._attr_color_mode == ColorMode.RGB:
                     _rgb = self.rgb_color
-                    if not _rgb or not any(_rgb):
+                    if not (_rgb and any(_rgb)):
                         _rgb = (255, 255, 255)
                     await set_color(_rgb, None, brightness)
                     return

@@ -103,7 +103,7 @@ class ImouBulbLight(ImouEntity, LightEntity):
 
     def _active_effect(self) -> str | None:
         """Return the scene name when the bulb is on in a known scene."""
-        if not self.is_on or self._state["mode"] != MODE_SCENE:
+        if not (self.is_on and self._state["mode"] == MODE_SCENE):
             return None
         return scene_effect_name(int(self._state["scene"]))
 

@@ -76,7 +76,7 @@ def _parse_streaming_wav_header(header: bytes) -> _StreamingPcmInfo | None:
     """
     if len(header) < 12:
         raise _IncompleteWavHeader
-    if header[0:4] != b"RIFF" or header[8:12] != b"WAVE":
+    if not (header[0:4] == b"RIFF" and header[8:12] == b"WAVE"):
         return None
 
     bits_per_sample: int | None = None

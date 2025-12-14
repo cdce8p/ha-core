@@ -159,7 +159,7 @@ class ModelDeprecatedRepairFlow(RepairsFlow):
             if not model:
                 continue
             model_info, found = coordinator.get_model_info(model)
-            if not found or model_info.lifecycle not in ("deprecated", "retired"):
+            if not (found and model_info.lifecycle in ("deprecated", "retired")):
                 continue
 
             self._current_subentry_id = subentry_id

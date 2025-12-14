@@ -50,8 +50,9 @@ class LlamaCppTaskEntity(
         """Handle a generate data task."""
         await self._async_handle_chat_log(chat_log, task.name, task.structure)
 
-        if not isinstance(chat_log.content[-1], conversation.AssistantContent) or not (
-            text := chat_log.content[-1].content
+        if not (
+            isinstance(chat_log.content[-1], conversation.AssistantContent)
+            and (text := chat_log.content[-1].content)
         ):
             raise HomeAssistantError(
                 translation_domain=DOMAIN, translation_key="response_not_found"

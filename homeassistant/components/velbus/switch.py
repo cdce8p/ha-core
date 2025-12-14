@@ -41,7 +41,7 @@ def _channel_action_switch_entities(
         return []
     entities: list[VelbusChannelActionSwitch] = []
     for param in channel.get_config_parameters():
-        if not param.entity or param.kind != "bool":
+        if not (param.entity and param.kind == "bool"):
             continue
         if param.key not in _CHANNEL_ACTION_SWITCH_KEYS:
             continue

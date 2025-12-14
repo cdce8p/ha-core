@@ -1172,7 +1172,7 @@ class AlexaHumiditySensor(AlexaCapability):
             return None
 
         # Alexa.HumiditySensor accepts a double from 0 through 100.
-        if not isfinite(humidity) or not 0 <= humidity <= 100:
+        if not (isfinite(humidity) and 0 <= humidity <= 100):
             _LOGGER.warning(
                 "Humidity value %s for %s is outside the 0-100 range Alexa accepts",
                 value,

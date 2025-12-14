@@ -146,12 +146,10 @@ class ImageExtraStoredData(ExtraStoredData):
 
         image_last_updated: datetime | None = None
         if stored_last_updated is not None:
-            if (
-                not isinstance(stored_last_updated, dict)
-                or stored_last_updated.get("__type") != str(datetime)
-                or not isinstance(
-                    isoformat := stored_last_updated.get("isoformat"), str
-                )
+            if not (
+                isinstance(stored_last_updated, dict)
+                and stored_last_updated.get("__type") == str(datetime)
+                and isinstance(isoformat := stored_last_updated.get("isoformat"), str)
             ):
                 return None
             try:

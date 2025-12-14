@@ -383,9 +383,9 @@ class SatelConfigFlow(ConfigFlow, domain=DOMAIN):
             host = cast(str, normalized_input[CONF_HOST])
             port = cast(int, normalized_input[CONF_PORT])
 
-            if (
-                reconfigure_entry.state is not ConfigEntryState.LOADED
-                or reconfigure_entry.data != normalized_input
+            if not (
+                reconfigure_entry.state is ConfigEntryState.LOADED
+                and reconfigure_entry.data == normalized_input
             ):
                 errors = await self.test_connection(
                     host,
