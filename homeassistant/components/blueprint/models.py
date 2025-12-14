@@ -274,7 +274,7 @@ class BlueprintInputs:
         located: list[ValidationErrorInfo] = []
         reported: list[ValidationErrorDict] = []
         for info in errors:
-            if not info.path or info.path[0] not in instance_keys:
+            if not (info.path and info.path[0] in instance_keys):
                 info = ValidationErrorInfo(
                     info.exception, self._instance_path(info.path, hidden)
                 )
