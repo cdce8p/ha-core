@@ -174,9 +174,8 @@ class TasmotaUpdateEntity(
         self, event: Event[dr.EventDeviceRegistryUpdatedData]
     ) -> None:
         """Refresh state when the device's firmware version changes."""
-        if (
-            event.data["action"] != "update"
-            or "sw_version" not in event.data["changes"]
+        if not (  # TODO match expr
+            event.data["action"] == "update" and "sw_version" in event.data["changes"]
         ):
             return
         if device := dr.async_get(self.hass).async_get(
@@ -212,7 +211,7 @@ class TasmotaUpdateEntity(
     @override
     async def async_release_notes(self) -> str | None:
         """Return full release notes."""
-        if not self.coordinator.data or not self.coordinator.data.body:
+        if not (self.coordinator.data and self.coordinator.data.body):  # TODO ?.
             return None
         # Remove the picture tag, it uses relative URLs that won't work in the UI
         return re.sub(

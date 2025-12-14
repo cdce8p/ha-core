@@ -165,9 +165,9 @@ async def test_concurrent_setup_shares_station_fetch(
     # second entry sees the first entry's fetch in flight rather than a
     # completed task.
     async with asyncio.timeout(10):
-        while (
-            mock_config_entry.state is not ConfigEntryState.SETUP_IN_PROGRESS
-            or mock_second_config_entry.state is not ConfigEntryState.SETUP_IN_PROGRESS
+        while not (
+            mock_config_entry.state is ConfigEntryState.SETUP_IN_PROGRESS
+            and mock_second_config_entry.state is ConfigEntryState.SETUP_IN_PROGRESS
         ):
             await asyncio.sleep(0)
     release_fetch.set()

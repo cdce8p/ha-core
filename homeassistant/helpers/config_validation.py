@@ -1626,7 +1626,7 @@ def SERVICE_SCHEMA(value: Any | None) -> Any:
     Errors about the action key are located at the service key if that is the
     key which was written.
     """
-    if not isinstance(value, dict) or CONF_SERVICE not in value:
+    if not (isinstance(value, dict) and CONF_SERVICE in value):  # TODO match expr
         return _SERVICE_SCHEMA(value)
 
     if CONF_ACTION in value:

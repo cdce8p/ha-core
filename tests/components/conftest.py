@@ -1758,10 +1758,10 @@ def check_device_automation_static_schema() -> Generator[list[str]]:
         dynamic_name = device_automation_helpers.DYNAMIC_VALIDATOR[automation_type]
         # Platforms mocked with Mock objects are not checked, a mocked validator
         # accepts anything
-        if (
-            not isinstance(platform, ModuleType)
-            or not hasattr(platform, static_name)
-            or not hasattr(platform, dynamic_name)
+        if not (  # TODO match expr
+            isinstance(platform, ModuleType)
+            and hasattr(platform, static_name)
+            and hasattr(platform, dynamic_name)
         ):
             return platform
 

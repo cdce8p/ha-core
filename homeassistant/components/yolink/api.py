@@ -25,7 +25,7 @@ async def async_get_home_info(auth_mgr: YoLinkAuthMgr) -> YoLinkHomeInfo:
     if not isinstance(response.data, dict):
         raise YoLinkClientError("invalid_response", "Invalid home information")
     home_id = response.data.get("id")
-    if not isinstance(home_id, str) or not home_id:
+    if not (isinstance(home_id, str) and home_id):
         raise YoLinkClientError("invalid_response", "Invalid home ID")
     name = response.data.get("name")
     return YoLinkHomeInfo(home_id, name if isinstance(name, str) else None)

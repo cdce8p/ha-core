@@ -278,9 +278,9 @@ def _async_entity_config(
     for config_item in hass.data[DATA_MQTT].config:
         for config in config_item.get(domain, []):
             # The YAML is not validated yet, so a unique ID can be a number
-            if (
-                CONF_UNIQUE_ID not in config
-                or str(config[CONF_UNIQUE_ID]) != registry_entry.unique_id
+            if not (
+                CONF_UNIQUE_ID in config
+                and str(config[CONF_UNIQUE_ID]) == registry_entry.unique_id
             ):
                 continue
             return {

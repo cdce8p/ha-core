@@ -94,7 +94,7 @@ DEFAULT_OPTIONS = {
 def _move_scheme_to_ssl(data: dict[str, Any]) -> dict[str, Any]:
     """Move a URL scheme entered in the host field to the SSL setting."""
     url = URL(data[CONF_HOST])
-    if url.scheme not in ("http", "https") or not url.raw_authority:
+    if not (url.scheme in ("http", "https") and url.raw_authority):
         return data
     return {**data, CONF_HOST: url.raw_authority, CONF_SSL: url.scheme == "https"}
 

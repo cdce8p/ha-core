@@ -3393,7 +3393,7 @@ class ConfigEntries:
             # Kept until removed, so saves during the unload don't queue it again
             self._unserializable_entry_ids.discard(entry.entry_id)
             removed.append(entry)
-        if not removed or not backed_up:
+        if not (removed and backed_up):
             return
 
         ir.async_create_issue(

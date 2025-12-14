@@ -46,7 +46,7 @@ def normalize_mac(value: bytes) -> str | None:
         mac = value.decode("utf-8", "ignore")
 
     mac = "".join(char for char in mac if char.isalnum()).lower()
-    if len(mac) != 12 or not all(char in "0123456789abcdef" for char in mac):
+    if not (len(mac) == 12 and all(char in "0123456789abcdef" for char in mac)):
         return None
     return ":".join(mac[i : i + 2] for i in range(0, 12, 2))
 

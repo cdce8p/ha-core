@@ -685,7 +685,9 @@ def _validate_occupancy_entity(hass: HomeAssistant, entity_id: str) -> None:
     if (state := hass.states.get(entity_id)) is None:
         raise ValueError(f"Entity {entity_id} does not exist")
 
-    if state.domain != "binary_sensor" or state.attributes.get(
-        EntityStateAttribute.DEVICE_CLASS
-    ) not in (BinarySensorDeviceClass.MOTION, BinarySensorDeviceClass.OCCUPANCY):
+    if not (
+        state.domain == "binary_sensor"
+        and state.attributes.get(EntityStateAttribute.DEVICE_CLASS)
+        in (BinarySensorDeviceClass.MOTION, BinarySensorDeviceClass.OCCUPANCY)
+    ):
         raise ValueError(f"Entity {entity_id} is not a motion or occupancy sensor")

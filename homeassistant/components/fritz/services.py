@@ -211,7 +211,7 @@ async def _async_get_mesh_info(service_call: ServiceCall) -> ServiceResponse:
                 translation_domain=DOMAIN,
                 translation_key="service_mesh_info_fetch_failed",
             ) from ex
-        if not topology or not isinstance(topology, dict):
+        if not (topology and isinstance(topology, dict)):
             raise HomeAssistantError(
                 translation_domain=DOMAIN,
                 translation_key="service_mesh_info_fetch_failed",

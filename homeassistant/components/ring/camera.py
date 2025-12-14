@@ -322,9 +322,10 @@ class RingCam(RingEntity[RingDoorBell | RingOther], Camera):
 
     @exception_wrap
     async def _async_set_motion_detection_enabled(self, new_state: bool) -> None:
-        if not isinstance(
-            self._device, RingDoorBell
-        ) or not self._device.has_capability(MOTION_DETECTION_CAPABILITY):
+        if not (
+            isinstance(self._device, RingDoorBell)
+            and self._device.has_capability(MOTION_DETECTION_CAPABILITY)
+        ):
             _LOGGER.error(
                 "Entity %s does not have motion detection capability", self.entity_id
             )
