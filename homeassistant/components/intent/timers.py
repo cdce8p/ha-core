@@ -822,7 +822,7 @@ async def _async_find_timers(
         await _async_get_voice_timers(intent_obj, permission), slots
     )
 
-    if not matching_timers or not device_id:
+    if not (matching_timers and device_id):
         return matching_timers
 
     # Use device id to order remaining timers

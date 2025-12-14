@@ -515,7 +515,7 @@ async def _async_request(
         except ValueError:
             # Not chained, as the error can hold the URL with its credentials
             raise DownloadHttpError(url, response.status) from None
-        if url.scheme not in _ALLOWED_SCHEMES or not url.host:
+        if not (url.scheme in _ALLOWED_SCHEMES and url.host):
             raise DownloadHttpError(hops[-1], response.status)
         if (
             url.user is None
@@ -610,7 +610,7 @@ def _parse_url(url: str) -> URL:
     except ValueError:
         # Not chained, as the error can hold the URL with its credentials
         raise DownloadUrlInvalidError(url) from None
-    if parsed.scheme not in _ALLOWED_SCHEMES or not parsed.host:
+    if not (parsed.scheme in _ALLOWED_SCHEMES and parsed.host):
         raise DownloadUrlInvalidError(parsed)
     return parsed
 

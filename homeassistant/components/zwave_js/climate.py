@@ -98,7 +98,7 @@ ATTR_FAN_STATE = "fan_state"
 
 def _get_temperature_unit(value: ZwaveValue | None) -> UnitOfTemperature | None:
     """Return the temperature unit of a ZwaveValue, or None if unknown."""
-    if not value or not value.metadata.unit:
+    if not (value and value.metadata.unit):  # TODO ?.
         return None
     unit_lower = value.metadata.unit.lower()
     if "f" in unit_lower:

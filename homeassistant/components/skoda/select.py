@@ -32,7 +32,7 @@ class SkodaSelectEntityDescription(SkodaEntityDescription, SelectEntityDescripti
 
 def _charging_current_value(entity: SkodaEntity) -> str | None:
     charging = entity.open_api_charging
-    if not charging or not charging.settings:
+    if not (charging and charging.settings):  # TODO ?.
         return None
     if charging.settings.max_charge_current_ac_ampere is None:
         return None

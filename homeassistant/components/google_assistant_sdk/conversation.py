@@ -215,10 +215,10 @@ class GoogleAssistantConversationEntity(
                 input_ended = True
                 audio_in.async_end_input()
 
-        if audio_in is not None and (
-            audio_in.pcm_format.sample_width != 2
-            or audio_in.pcm_format.channels != 1
-            or not MIN_INPUT_SAMPLE_RATE
+        if audio_in is not None and not (
+            audio_in.pcm_format.sample_width == 2
+            and audio_in.pcm_format.channels == 1
+            and MIN_INPUT_SAMPLE_RATE
             <= audio_in.pcm_format.sample_rate
             <= MAX_INPUT_SAMPLE_RATE
         ):

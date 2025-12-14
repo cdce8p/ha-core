@@ -189,7 +189,7 @@ def _convert_content_to_param(
                 {"data": content.result.data, "error": content.result.error}
             ),
         )
-    if not isinstance(content, conversation.AssistantContent) or not content.tool_calls:
+    if not (isinstance(content, conversation.AssistantContent) and content.tool_calls):
         if isinstance(content, conversation.SystemContent):
             return ChatCompletionSystemMessageParam(
                 role="system",
@@ -243,7 +243,7 @@ async def _transform_stream(
                 yield_dict["content"] = delta.content
             if yield_dict:
                 yield yield_dict
-        for delta_tool_call in delta.tool_calls or ():
+        for delta_tool_call in delta.tool_calls or ():  # TODO ??
             if not delta_tool_call.function:
                 continue
             if (

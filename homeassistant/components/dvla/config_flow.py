@@ -40,7 +40,7 @@ class DVLAConfigFlow(ConfigFlow, domain=DOMAIN):
 
         if user_input is not None:
             reg_number = "".join(user_input[CONF_REG_NUMBER].split())
-            if not reg_number.isascii() or not reg_number.isalnum():
+            if not (reg_number.isascii() and reg_number.isalnum()):
                 errors[CONF_REG_NUMBER] = "invalid_registration"
             else:
                 reg_number = reg_number.upper()

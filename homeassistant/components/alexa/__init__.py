@@ -50,7 +50,7 @@ VALID_ENDPOINTS = [
 
 def _split_comma_separated_display_categories(value: Any) -> Any:
     """Split a deprecated comma-separated display categories string."""
-    if not isinstance(value, str) or "," not in value:
+    if not (isinstance(value, str) and "," in value):
         return value
     _LOGGER.warning(
         "Configuring Alexa display_categories as a comma-separated string (%s) is "

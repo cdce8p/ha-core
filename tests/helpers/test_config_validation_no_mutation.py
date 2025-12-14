@@ -1644,9 +1644,11 @@ def _sweep(validator: Callable[[Any], Any]) -> _SweepResult:
             if callable(validator(value)):
                 result.made_callable.append(name)
             result.accepted.append(name)
-        if _typed(value) != _typed(sample) or [
-            id(item) for item in _containers(value)
-        ] != [id(item) for item in containers]:
+        if not (
+            _typed(value) == _typed(sample)
+            and [id(item) for item in _containers(value)]
+            == [id(item) for item in containers]
+        ):
             result.changed.append(name)
     return result
 

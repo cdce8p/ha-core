@@ -454,7 +454,7 @@ ENERGY_SOURCE_SCHEMA: Final = probatio.All(
 
 def _source_from_legacy(value: Any) -> dict[str, Any]:
     """Return a source of the deprecated format with its resource and type."""
-    if not isinstance(value, dict) or value.get("type") not in LEGACY_SOURCE_TYPES:
+    if not (isinstance(value, dict) and value.get("type") in LEGACY_SOURCE_TYPES):
         raise probatio.Invalid(
             f"Source type must be one of {', '.join(LEGACY_SOURCE_TYPES)}"
         )

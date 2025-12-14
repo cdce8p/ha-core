@@ -266,7 +266,7 @@ def async_device_speedtest_value_fn(
     """Retrieve a field of the last completed speedtest."""
     status = device.speedtest_status
     # While a test runs, UniFi empties the status or reports rundate 0
-    if not status or not status.get("rundate"):
+    if not (status and status.get("rundate")):  # TODO ?.
         return None
     return cast(dict[str, float | None], status).get(field)
 

@@ -716,7 +716,7 @@ def _unique_points(
         role
         for address, points in fitting.items()
         for role in points
-        if address not in untyped or role not in exact
+        if not (address in untyped and role in exact)
     )
     return {
         role: address

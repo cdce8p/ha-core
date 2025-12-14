@@ -149,9 +149,9 @@ class SensorManager:
 
         for energy_source in self.manager.data["sources"]:
             for adapter in SOURCE_ADAPTERS:
-                if (
-                    adapter.resource != energy_source["resource"]
-                    or adapter.source_type != energy_source["type"]
+                if not (  # TODO match expr
+                    adapter.resource == energy_source["resource"]
+                    and adapter.source_type == energy_source["type"]
                 ):
                     continue
 

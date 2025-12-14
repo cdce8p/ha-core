@@ -155,8 +155,9 @@ class MQTTUnixSocketUnavailable(RepairsFlow):
                 ).async_get_addon_discovery_info()
             except AddonError:
                 return self.async_abort(reason="discovery_unavailable")
-            if discovery[CONF_HOST] != self.broker or not (
-                discovery.get(CONF_USERNAME) and discovery.get(CONF_PASSWORD)
+            if not (
+                discovery[CONF_HOST] == self.broker
+                and (discovery.get(CONF_USERNAME) and discovery.get(CONF_PASSWORD))
             ):
                 return self.async_abort(reason="discovery_unavailable")
             entry = self.hass.config_entries.async_get_entry(self.entry_id)
@@ -207,8 +208,9 @@ class MQTTUnixSocketAvailable(RepairsFlow):
                 ).async_get_addon_discovery_info()
             except AddonError:
                 return self.async_abort(reason="discovery_unavailable")
-            if discovery[CONF_HOST] != self.broker or not (
-                await async_hassio_socket_available(self.hass, discovery)
+            if not (
+                discovery[CONF_HOST] == self.broker
+                and (await async_hassio_socket_available(self.hass, discovery))
             ):
                 return self.async_abort(reason="socket_unavailable")
             entry = self.hass.config_entries.async_get_entry(self.entry_id)

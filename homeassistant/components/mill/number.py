@@ -149,7 +149,7 @@ class MillPowerNumber(CoordinatorEntity[MillDataUpdateCoordinator], NumberEntity
     async def async_set_native_value(self, value: float) -> None:
         """Set an integer percentage and confirm the heater's value."""
         # The number service validates bounds, but not the integer step.
-        if not math.isfinite(value) or int(value) != value:
+        if not (math.isfinite(value) and int(value) == value):
             raise ServiceValidationError(
                 translation_domain=DOMAIN, translation_key="non_integer_power_limit"
             )
@@ -160,7 +160,7 @@ class MillPowerNumber(CoordinatorEntity[MillDataUpdateCoordinator], NumberEntity
                 translation_domain=DOMAIN, translation_key="set_power_limit_failed"
             ) from err
         await self.coordinator.async_refresh()
-        if not self.available or self.native_value != value:
+        if not (self.available and self.native_value == value):
             raise HomeAssistantError(
                 translation_domain=DOMAIN, translation_key="power_limit_not_confirmed"
             )

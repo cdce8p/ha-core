@@ -42,7 +42,7 @@ class SkodaSwitchEntityDescription(SkodaEntityDescription, SwitchEntityDescripti
 
 def _charging_value(entity: SkodaEntity) -> bool | None:
     charging = entity.open_api_charging
-    if not charging or not charging.status:
+    if not (charging and charging.status):  # TODO ?.
         return None
     if charging.status.state in (None, ChargingState.UNKNOWN):
         return None
@@ -51,7 +51,7 @@ def _charging_value(entity: SkodaEntity) -> bool | None:
 
 def _reduced_charging_current_value(entity: SkodaEntity) -> bool | None:
     charging = entity.open_api_charging
-    if not charging or not charging.settings:
+    if not (charging and charging.settings):  # TODO ?.
         return None
     if charging.settings.max_charge_current_ac in (
         None,

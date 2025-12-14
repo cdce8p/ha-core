@@ -277,17 +277,18 @@ class ImouDataUpdateCoordinator(DataUpdateCoordinator[None]):
                 continue
             new_parent_id = fresh.parent_device_id or ""
             new_parent_product_id = fresh.parent_product_id or ""
-            if (existing.parent_device_id or "") != new_parent_id or (
-                existing.parent_product_id or ""
-            ) != new_parent_product_id:
+            if not (
+                (existing.parent_device_id or "") == new_parent_id
+                and (existing.parent_product_id or "") == new_parent_product_id
+            ):
                 existing.set_parent_device_id(new_parent_id)
                 existing.set_parent_product_id(new_parent_product_id)
                 metadata_changed = True
-            if (
-                existing.device_name != fresh.device_name
-                or existing.channel_name != fresh.channel_name
-                or existing.model != fresh.model
-                or existing.swversion != fresh.swversion
+            if not (  # TODO match expr
+                existing.device_name == fresh.device_name
+                and existing.channel_name == fresh.channel_name
+                and existing.model == fresh.model
+                and existing.swversion == fresh.swversion
             ):
                 existing.apply_identity(fresh)
                 metadata_changed = True

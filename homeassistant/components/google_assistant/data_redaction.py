@@ -83,7 +83,7 @@ def partial_redact_signaling_url(x: str) -> str:
 
     Anything else is fully redacted, so logging never fails.
     """
-    if not isinstance(x, str) or "/" not in x:
+    if not (isinstance(x, str) and "/" in x):
         return REDACTED
     return f"{x.rpartition('/')[0]}/{REDACTED}"
 

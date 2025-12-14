@@ -418,7 +418,9 @@ class SnmpConfigFlow(ConfigFlow, domain=DOMAIN):
             if entry.update_listeners:
                 # The listener only reloads when the update changed the entry, and
                 # polling stopped on the failure, so an unchanged reauth reloads here
-                changed = entry.title != title or entry.data != data
+                changed = not (  # TODO match expr
+                    entry.title == title and entry.data == data
+                )
                 result = self.async_update_and_abort(entry, title=title, data=data)
                 if not changed:
                     self.hass.config_entries.async_schedule_reload(entry.entry_id)

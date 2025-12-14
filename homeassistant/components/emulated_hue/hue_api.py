@@ -472,8 +472,8 @@ class HueOneLightChangeView(HomeAssistantView):
                 # Convert 0-254 to 0-100
                 level = (parsed[STATE_BRIGHTNESS] / HUE_API_STATE_BRI_MAX) * 100
                 parsed[STATE_BRIGHTNESS] = round(level)
-                parsed[STATE_ON] = (
-                    entity.domain != cover.DOMAIN or parsed[STATE_BRIGHTNESS] > 0
+                parsed[STATE_ON] = not (
+                    entity.domain == cover.DOMAIN and parsed[STATE_BRIGHTNESS] <= 0
                 )
 
         # Choose general HA domain

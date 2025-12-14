@@ -84,7 +84,7 @@ def _async_capability_supported(
         return camera.can_detect(capability)
     if not isinstance(public, PublicSensor):
         return True
-    return public.supports(capability)
+    return public.supports(capability)  # TODO public?.supports(capability) ?? True
 
 
 @callback
@@ -130,10 +130,10 @@ def _async_public_only_entities(
     """Build the entities a public device supports without a private fill."""
     entities: list[BaseProtectEntity] = []
     for description in descs:
-        if (
-            not description.is_public_value
-            or not description.has_required_public(public)
-            or not _async_capability_supported(public, None, description)
+        if not (
+            description.is_public_value
+            and description.has_required_public(public)
+            and _async_capability_supported(public, None, description)
         ):
             continue
         entities.append(

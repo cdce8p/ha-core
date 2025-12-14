@@ -154,9 +154,9 @@ class NetatmoBaseCamera(NetatmoModuleEntity, Camera):
             _LOGGER.debug("Event %s has no camera ID, returning", event_type)
             return
 
-        if (
-            data["home_id"] != self.home.entity_id
-            or data["camera_id"] != self.device.entity_id
+        if not (  # TODO match expr
+            data["home_id"] == self.home.entity_id
+            and data["camera_id"] == self.device.entity_id
         ):
             return
 

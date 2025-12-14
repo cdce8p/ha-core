@@ -181,10 +181,10 @@ class MatterDoorbellEventEntity(MatterEntity, EventEntity):
         """Call on NodeEvent."""
         # InitialPress is mandatory for a doorbell whatever its feature map;
         # the other switch events of the same press must not overwrite the ring
-        if (
-            data.endpoint_id != self._endpoint.endpoint_id
-            or data.cluster_id != clusters.Switch.id
-            or data.event_id != clusters.Switch.Events.InitialPress.event_id
+        if not (  # TODO match expr
+            data.endpoint_id == self._endpoint.endpoint_id
+            and data.cluster_id == clusters.Switch.id
+            and data.event_id == clusters.Switch.Events.InitialPress.event_id
         ):
             return
 

@@ -98,7 +98,9 @@ class BroadlinkLifaAirPurifierFan(BroadlinkEntity, FanEntity):
             self._attr_percentage = percentage
             return
         preset_name = self._fan_mode_to_name(fan_mode)
-        if not self.preset_modes or preset_name not in self.preset_modes:
+        if not (  # TODO match expr
+            self.preset_modes and preset_name in self.preset_modes
+        ):
             # UNKNOWN or any mode the entity does not expose as a preset.
             self._attr_preset_mode = None
             self._attr_percentage = percentage
