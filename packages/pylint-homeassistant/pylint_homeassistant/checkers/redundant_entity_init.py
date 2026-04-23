@@ -56,19 +56,19 @@ def _forwarded_call(node: nodes.FunctionDef) -> nodes.Call | None:
 
     astroid keeps the docstring out of ``body``.
     """
-    if len(node.body) != 1:
-        return None
-    match node.body[0]:
-        case nodes.Expr(
-            value=nodes.Call(
-                func=nodes.Attribute(
-                    expr=nodes.Call(
-                        func=nodes.Name(name="super"), args=[], keywords=[]
-                    ),
-                    attrname="__init__",
-                )
-            ) as call
-        ):
+    match node.body:
+        case [
+            nodes.Expr(
+                value=nodes.Call(
+                    func=nodes.Attribute(
+                        expr=nodes.Call(
+                            func=nodes.Name(name="super"), args=[], keywords=[]
+                        ),
+                        attrname="__init__",
+                    )
+                ) as call
+            )
+        ]:
             return call
     return None
 
