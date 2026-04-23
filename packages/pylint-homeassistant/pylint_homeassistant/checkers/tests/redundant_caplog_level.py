@@ -69,14 +69,13 @@ class _LevelCall:
 
 def _parse_level_call(node: nodes.Call) -> _LevelCall | None:
     """Return the parsed call, or ``None`` if it is not a caplog level call."""
-    func = node.func
-    if not (
-        isinstance(func, nodes.Attribute)
-        and func.attrname in _LEVEL_METHODS
-        and isinstance(func.expr, nodes.Name)
-        and func.expr.name == _CAPLOG
-    ):
-        return None
+    match node.func:
+        case nodes.Attribute(expr=nodes.Name(name=name), attrname=attrname) if (
+            name == _CAPLOG and attrname in _LEVEL_METHODS
+        ):
+            ...
+        case _:
+            return None
 
     level: nodes.NodeNG | None = node.args[0] if node.args else None
     logger: nodes.NodeNG | None = node.args[1] if len(node.args) > 1 else None
@@ -90,7 +89,7 @@ def _parse_level_call(node: nodes.Call) -> _LevelCall | None:
             logger = keyword.value
 
     return _LevelCall(
-        method=func.attrname,
+        method=attrname,
         level=level,
         root_logger=logger is None
         or (isinstance(logger, nodes.Const) and logger.value is None),
@@ -128,10 +127,9 @@ def _is_fixture(function: nodes.FunctionDef) -> bool:
     for decorator in function.decorators.nodes if function.decorators else ():
         if isinstance(decorator, nodes.Call):
             decorator = decorator.func
-        if (
-            isinstance(decorator, nodes.Attribute) and decorator.attrname == "fixture"
-        ) or (isinstance(decorator, nodes.Name) and decorator.name == "fixture"):
-            return True
+        match decorator:
+            case nodes.Attribute(attrname="fixture") | nodes.Name(name="fixture"):
+                return True
     return False
 
 
@@ -155,16 +153,15 @@ def _in_test_or_fixture(node: nodes.NodeNG) -> bool:
 
 def _is_named_logger(node: nodes.NodeNG) -> bool:
     """Return True when *node* is ``logging.getLogger`` with a logger name."""
-    if not (
-        isinstance(node, nodes.Call)
-        and isinstance(node.func, nodes.Attribute)
-        and node.func.attrname == "getLogger"
-        and node.args
-        and isinstance(node.args[0], nodes.Const)
-    ):
-        return False
-    name = node.args[0].value
-    return isinstance(name, str) and name not in ("", "root")
+    match node:
+        case nodes.Call(
+            func=nodes.Attribute(attrname="getLogger"),
+            args=[nodes.Const(value=str() as name), *_],
+        ):
+            ...
+        case _:
+            return False
+    return name not in ("", "root")
 
 
 def _sets_other_level(call: nodes.Call) -> bool:
@@ -180,11 +177,13 @@ def _sets_other_level(call: nodes.Call) -> bool:
         )
     if _is_logging_disable(call):
         return True
-    func = call.func
-    if not isinstance(func, nodes.Attribute):
-        return False
-    if func.attrname != "setLevel" or _is_named_logger(func.expr):
-        return False
+    match call.func:
+        case nodes.Attribute(expr=expr, attrname="setLevel") if not _is_named_logger(
+            expr
+        ):
+            ...
+        case _:
+            return False
     level = call.args[0] if call.args else None
     return not _is_debug_level(level)
 

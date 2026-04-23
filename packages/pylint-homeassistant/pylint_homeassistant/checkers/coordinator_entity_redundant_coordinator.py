@@ -76,7 +76,7 @@ def _parent_init_call(
         for call in init.nodes_of_class(nodes.Call, skip_klass=nodes.FunctionDef)
         if isinstance(call.func, nodes.Attribute)
         and call.func.attrname == "__init__"
-        and (
+        and (  # TODO match expr
             isinstance(call.func.expr, nodes.Name)
             or (
                 isinstance(call.func.expr, nodes.Call)
