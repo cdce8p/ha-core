@@ -134,7 +134,7 @@ def move_options_fields_to_top_level(
 
     new_config.update(options)
 
-    return new_config
+    return new_config  # type: ignore[no-any-return]
 
 
 def _iter_errors(err: probatio.Invalid) -> Generator[probatio.Invalid]:
