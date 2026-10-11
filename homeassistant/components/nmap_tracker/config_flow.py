@@ -169,8 +169,6 @@ async def _async_build_schema_with_user_input(
     if include_options:
         schema.update(
             {
-                # Approved exemption: nmap scan interval is user-configurable
-                # pylint: disable-next=home-assistant-config-flow-polling-field
                 probatio.Optional(
                     CONF_INTERVAL_SECONDS,
                     default=user_input.get(
