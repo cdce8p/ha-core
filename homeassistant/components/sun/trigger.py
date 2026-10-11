@@ -148,6 +148,7 @@ class SunElevationTrigger(EntityNumericalStateTriggerBase):
             TriggerConfig(
                 key=config.key,
                 target={
+                    # pylint: disable-next=used-before-assignment  # false-positive
                     TargetKey.ENTITY_ID: [entity_id]
                     if (entity_id := async_get_sun_entity_id(hass))
                     else []
